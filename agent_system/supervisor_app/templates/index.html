@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisor Dashboard</title>
+    </head>
+<body>
+    <h1>Supervisor Dashboard</h1>
+    
+    <h2>Pending Help Requests</h2>
+    
+    {% if requests %}
+        <ul>
+            {% for req in requests %}
+                <li>
+                    <p><strong>Question:</strong> "{{ req.question }}"</p>
+                    <p><strong>From Customer:</strong> {{ req.customer_id }}</p>
+                    <p><strong>Received:</strong> {{ req.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                    
+                    <form action="/submit_answer" method="POST">
+                        <input type="hidden" name="request_id" value="{{ req.id }}">
+                        
+                        <label for="answer">Your Answer:</label>
+                        <input type="text" name="answer" required>
+                        
+                        <button type="submit">Submit Answer</button>
+                    </form>
+                </li>
+                <hr>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No pending requests. Great job!</p>
+    {% endif %}
+
+</body>
+</html>

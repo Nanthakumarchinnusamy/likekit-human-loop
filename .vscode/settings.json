@@ -1,0 +1,6 @@
+{
+  "python.defaultInterpreterPath": "d:\\projecct\\livekit-human-loop\\venv\\Scripts\\python.exe",
+  "python.analysis.extraPaths": [
+    "d:\\projecct\\livekit-human-loop\\venv\\lib\\site-packages"
+  ]
+}
